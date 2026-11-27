@@ -110,6 +110,36 @@ export function profileReminderEmail({ firstName = null, gaps = [] } = {}) {
   };
 }
 
+// --- "Manca un mese al lancio" (announcements.js): to every member, on 1 December ---------------
+// variant: 'ready' (online, nothing left), 'gaps' (online, something left: profileGaps labels),
+// 'offline' (onboarding not finished: missingForSubmit)
+export function launchCountdownEmail({ firstName = null, variant = 'ready', items = [] } = {}) {
+  const date = launchDate();
+  const hello = `Ciao${firstName ? ` ${firstName}` : ''}, manca un mese: il ${date} Rientro apre.`;
+  const what = 'Da quel giorno potrai scoprire chi torna nella tua città o con competenze complementari alle tue e connetterti con una nota.';
+  const next = {
+    ready: 'Il tuo profilo è pronto: quel giorno ti scriviamo.',
+    gaps: 'Arriva al lancio con il profilo completo: aiuta le persone giuste a trovarti. Ti mancano ancora:',
+    offline: 'Il tuo profilo però non è ancora online, e finché non lo è nessuno potrà trovarti. Per pubblicarlo ti manca solo:',
+  }[variant];
+  const cta = {
+    ready: ['Vedi il tuo profilo', url('/profilo')],
+    gaps: ['Completa il profilo', url('/profilo?sezione=completa')],
+    offline: ['Completa l’iscrizione', url('/onboarding')],
+  }[variant];
+  const list = variant === 'ready' ? [] : items;
+  return {
+    subject: 'Manca un mese al lancio di Rientro',
+    text: `${hello}\n\n${what}\n\n${next}${list.length ? `\n${list.map(l => `- ${l}`).join('\n')}` : ''}\n\n${cta[0]}: ${cta[1]}${textFooter}`,
+    html: layout({
+      preheader: `Il ${date} Rientro apre.`,
+      body: h1('Manca un mese') + p(esc(hello)) + p(esc(what)) + p(esc(next))
+        + (list.length ? p(list.map(l => `· ${esc(l)}`).join('<br>')) : '') + button(...cta),
+      footer: settingsFooter,
+    }),
+  };
+}
+
 // --- Notifications digest (email-digest.js): new requests and unread messages, grouped -------
 
 // requests: [{ name, note }], messages: [{ name, count, preview, id }]

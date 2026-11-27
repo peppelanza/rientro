@@ -21,6 +21,7 @@ import { canSendEmail, sendDeletionScheduledEmail, sendLoginCodeEmail, sendWelco
 import { sendNotificationDigests } from './email-digest.js';
 import { sendOnboardingReminders } from './onboarding-reminder.js';
 import { sendProfileReminders } from './profile-reminder.js';
+import { sendAnnouncements } from './announcements.js';
 import { disconnect as liveDisconnect, subscribe } from './live.js';
 import { clientIp as clientIpOf, forwardingHeaders } from './client-ip.js';
 import { inviteImage, invitePage } from './invite-card.js';
@@ -910,6 +911,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // Profile left halfway for a day: one email inviting to finish it (onboarding-reminder.js)
     try { await sendOnboardingReminders(db); } catch (err) { console.error('[onboarding reminder]', err); }
     // Online but not complete, 24 hours after signing up: one email listing what's left (profile-reminder.js)
-    try { await sendProfileReminders(db); } catch (err) { console.error('[profile reminder]', err); } finally { digesting = false; }
+    try { await sendProfileReminders(db); } catch (err) { console.error('[profile reminder]', err); }
+    // One-off emails to every member on a set day, e.g. "Manca un mese al lancio" (announcements.js)
+    try { await sendAnnouncements(db); } catch (err) { console.error('[annuncio]', err); } finally { digesting = false; }
   }, 60_000).unref();
 }

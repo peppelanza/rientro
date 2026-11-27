@@ -587,3 +587,13 @@ CREATE TABLE IF NOT EXISTS migrations (
   name     TEXT PRIMARY KEY,
   done_at  TEXT NOT NULL
 );
+
+-- One-off emails to every member on a set day (announcements.js), e.g. "Manca un mese al lancio":
+-- who got which, so nobody gets one twice and a restart carries on
+CREATE TABLE IF NOT EXISTS announcement_sends (
+  announcement TEXT NOT NULL,
+  user_id      TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  variant      TEXT NOT NULL,
+  sent_at      TEXT NOT NULL,
+  PRIMARY KEY (announcement, user_id)
+);
