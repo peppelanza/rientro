@@ -912,7 +912,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     try { await sendOnboardingReminders(db); } catch (err) { console.error('[onboarding reminder]', err); }
     // Online but not complete, 24 hours after signing up: one email listing what's left (profile-reminder.js)
     try { await sendProfileReminders(db); } catch (err) { console.error('[profile reminder]', err); }
-    // One-off emails to every member on a set day, e.g. "Manca un mese al lancio" (announcements.js)
+    // One-off emails to every member on a set day, e.g. "Manca poco al lancio" (announcements.js)
     try { await sendAnnouncements(db); } catch (err) { console.error('[annuncio]', err); } finally { digesting = false; }
   }, 60_000).unref();
 }

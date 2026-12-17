@@ -110,12 +110,12 @@ export function profileReminderEmail({ firstName = null, gaps = [] } = {}) {
   };
 }
 
-// --- "Manca un mese al lancio" (announcements.js): to every member, on 1 December ---------------
+// --- "Manca poco al lancio" (announcements.js): to every member, before the launch ----------------
 // variant: 'ready' (online, nothing left), 'gaps' (online, something left: profileGaps labels),
 // 'offline' (onboarding not finished: missingForSubmit)
-export function launchCountdownEmail({ firstName = null, variant = 'ready', items = [] } = {}) {
+export function launchSoonEmail({ firstName = null, variant = 'ready', items = [] } = {}) {
   const date = launchDate();
-  const hello = `Ciao${firstName ? ` ${firstName}` : ''}, manca un mese: il ${date} Rientro apre.`;
+  const hello = `Ciao${firstName ? ` ${firstName}` : ''}, manca poco: il ${date} Rientro apre.`;
   const what = 'Da quel giorno potrai scoprire chi torna nella tua città o con competenze complementari alle tue e connetterti con una nota.';
   const next = {
     ready: 'Il tuo profilo è pronto: quel giorno ti scriviamo.',
@@ -129,11 +129,11 @@ export function launchCountdownEmail({ firstName = null, variant = 'ready', item
   }[variant];
   const list = variant === 'ready' ? [] : items;
   return {
-    subject: 'Manca un mese al lancio di Rientro',
+    subject: 'Manca poco al lancio di Rientro',
     text: `${hello}\n\n${what}\n\n${next}${list.length ? `\n${list.map(l => `- ${l}`).join('\n')}` : ''}\n\n${cta[0]}: ${cta[1]}${textFooter}`,
     html: layout({
       preheader: `Il ${date} Rientro apre.`,
-      body: h1('Manca un mese') + p(esc(hello)) + p(esc(what)) + p(esc(next))
+      body: h1('Manca poco') + p(esc(hello)) + p(esc(what)) + p(esc(next))
         + (list.length ? p(list.map(l => `· ${esc(l)}`).join('<br>')) : '') + button(...cta),
       footer: settingsFooter,
     }),

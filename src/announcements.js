@@ -1,17 +1,17 @@
-// One-off emails to every member on a set day. "Manca un mese al lancio", 1 December at 10:00 (Rome):
+// One-off emails to every member on a set day. "Manca poco al lancio", from 17 December (Rome):
 // a service notice (the service opens, privacy policy "comunicazioni importanti sul servizio"), so
 // to every member, not only the newsletter's, but not to who turned off status emails. Three
 // versions: profile online and complete; online with something left (the list, link to
 // Completa); onboarding not finished (what's missing to go online, link to the onboarding).
 // A batch a minute from server.js; each send recorded (announcement_sends), so nobody gets it twice,
-// a failed one is tried at the next run and a restart carries on. Not sent once it's too late
-// for "manca un mese".
+// a failed one is tried at the next run and a restart carries on. Not sent after its last day.
 import { now } from './db.js';
-import { canSendEmail, launchCountdownEmail, sendEmail } from './mail.js';
+import { canSendEmail, launchSoonEmail, sendEmail } from './mail.js';
 import { effectiveProfile, missingForSubmit, nameFromLogin, profileGaps } from './profiles.js';
 
 export const ANNOUNCEMENTS = [
-  { key: 'launch-1-month', from: '2026-12-01T10:00:00+01:00', until: '2026-12-03T00:00:00+01:00', email: launchCountdownEmail },
+  // ("Manca un mese", planned for 1 December, never went out: the deploy didn't happen)
+  { key: 'launch-soon', from: '2026-12-17T00:00:00+01:00', until: '2026-12-20T00:00:00+01:00', email: launchSoonEmail },
 ];
 const BATCH = 40;
 

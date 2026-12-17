@@ -7,10 +7,10 @@ let t;
 before(async () => { t = await startApp(); });
 after(() => t.close());
 
-const list = [{ key: 'prova', from: '2026-12-01T10:00:00+01:00', until: '2026-12-03T00:00:00+01:00', email: (await import('../src/mail.js')).launchCountdownEmail }];
+const list = [{ key: 'prova', from: '2026-12-01T10:00:00+01:00', until: '2026-12-03T00:00:00+01:00', email: (await import('../src/mail.js')).launchSoonEmail }];
 const at = Date.parse('2026-12-01T10:05:00+01:00');
 
-test('"Manca un mese al lancio": on its day only, once each, the right version, not to who turned off status emails or is leaving', async () => {
+test('"Manca poco al lancio": on its day only, once each, the right version, not to who turned off status emails or is leaving', async () => {
   const db = t.app.db;
   const online = await t.approved('online@x.it');
   const halfway = await t.login('meta-strada@x.it');
@@ -32,10 +32,10 @@ test('"Manca un mese al lancio": on its day only, once each, the right version, 
   const to = Object.fromEntries(sent.map(m => [m.to, m]));
   assert.ok(to['online@x.it'] && to['meta-strada@x.it']);
   assert.ok(!to['niente-email@x.it'] && !to['via@x.it']);
-  assert.equal(to['online@x.it'].subject, 'Manca un mese al lancio di Rientro');
+  assert.equal(to['online@x.it'].subject, 'Manca poco al lancio di Rientro');
   assert.match(to['online@x.it'].text, /Ti mancano ancora:\n- /);
   assert.match(to['online@x.it'].html, /sezione=completa/);
-  assert.match(to['meta-strada@x.it'].text, /^Ciao Giulia, manca un mese: il 1° gennaio 2027 Rientro apre\./);
+  assert.match(to['meta-strada@x.it'].text, /^Ciao Giulia, manca poco: il 1° gennaio 2027 Rientro apre\./);
   assert.match(to['meta-strada@x.it'].text, /non è ancora online[^\n]*\n- Dove vivi/);
   assert.match(to['meta-strada@x.it'].html, /\/onboarding/);
   assert.equal(db.prepare("SELECT variant FROM announcement_sends WHERE user_id = ?").get(online.id).variant, 'gaps');

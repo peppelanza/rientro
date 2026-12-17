@@ -588,7 +588,7 @@ CREATE TABLE IF NOT EXISTS migrations (
   done_at  TEXT NOT NULL
 );
 
--- One-off emails to every member on a set day (announcements.js), e.g. "Manca un mese al lancio":
+-- One-off emails to every member on a set day (announcements.js), e.g. "Manca poco al lancio":
 -- who got which, so nobody gets one twice and a restart carries on
 CREATE TABLE IF NOT EXISTS announcement_sends (
   announcement TEXT NOT NULL,
